@@ -67,14 +67,32 @@ End of assembler dump.
 ~~~
 이 부분을 통해 함수의 인자값이 3개라는 것을 알았다.  
 그리고 그 다음 줄인  
-`   0x00000000004005a3 <+13>:	mov    DWORD PTR [rbp-0x4],0x0`
-얘를 통해 0의 값을 대입한 무언가의 데이터가 있다는 것을 알 수 있다.  
-0이니까 int라고 치자.
+`   0x00000000004005a3 <+13>:	mov    DWORD PTR [rbp-0x4],0x0`  
+얘를 통해 0의 값을 대입한 무언가의 데이터가 있다는 것을 알 수 있다. 0이니까 int라고 치자.
 
 ~~~C
 #include <stdio.h>
 
 int foo(int i1, int i2, int i3){
      int t = 0;
+}
+~~~
+
+대충 foo를 만들어냈다! 그럼 이제 그 다음 줄을 보자.
+~~~Assembly
+   0x00000000004005aa <+20>:	mov    edx,DWORD PTR [rbp-0x14]
+   0x00000000004005ad <+23>:	mov    eax,DWORD PTR [rbp-0x18]
+   0x00000000004005b0 <+26>:	add    eax,edx
+   0x00000000004005b2 <+28>:	mov    DWORD PTR [rbp-0x4],eax
+~~~
+<+28> 에서 `DWORD PTR [rbp-0x4]` (`int t`) 에 eax의 값을 대입하고 있다.
+<+20>, <+23> 에서 eax와 edx 레지스터가 등장하는 것을 보면, 뭔가 변수로 선언하진 않았지만 연산을 하기 위해서 2개의 데이터를 이용했다.  
+그리고 걔네들은 `[rbp-0x14]`(`int i1`) `[rbp-0x18]`(`int i2`) 이다. 
+
+~~~Assembly
+int foo(int i1, int i2, int i3){
+     int t = 0;
+     t = i1 + i2;
+
 }
 ~~~
