@@ -1,7 +1,5 @@
-
-# re4
 **문제**
-~~~
+~~~Assembly
 (gdb) disass main
 Dump of assembler code for function main:
    0x00000000004005ba <+0>:	push   rbp
