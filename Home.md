@@ -35,6 +35,200 @@ Dump of assembler code for function main:
 End of assembler dump.
 ~~~
 # re2
+~~~
+(gdb) disass foo 
+Dump of assembler code for function foo:
+   0x0000000000400596 <+0>:	push   rbp
+   0x0000000000400597 <+1>:	mov    rbp,rsp
+   0x000000000040059a <+4>:	mov    DWORD PTR [rbp-0x14],edi
+   0x000000000040059d <+7>:	mov    DWORD PTR [rbp-0x18],esi
+   0x00000000004005a0 <+10>:	mov    DWORD PTR [rbp-0x1c],edx
+   0x00000000004005a3 <+13>:	mov    DWORD PTR [rbp-0x4],0x0
+   0x00000000004005aa <+20>:	mov    edx,DWORD PTR [rbp-0x14]
+   0x00000000004005ad <+23>:	mov    eax,DWORD PTR [rbp-0x18]
+   0x00000000004005b0 <+26>:	add    eax,edx
+   0x00000000004005b2 <+28>:	mov    DWORD PTR [rbp-0x4],eax
+   0x00000000004005b5 <+31>:	mov    edx,DWORD PTR [rbp-0x4]
+   0x00000000004005b8 <+34>:	mov    eax,DWORD PTR [rbp-0x1c]
+   0x00000000004005bb <+37>:	add    eax,edx
+   0x00000000004005bd <+39>:	pop    rbp
+   0x00000000004005be <+40>:	ret    
+End of assembler dump.
+(gdb) disass main
+Dump of assembler code for function main:
+   0x00000000004005bf <+0>:	push   rbp
+   0x00000000004005c0 <+1>:	mov    rbp,rsp
+   0x00000000004005c3 <+4>:	sub    rsp,0x420
+   0x00000000004005ca <+11>:	mov    rax,QWORD PTR fs:0x28
+   0x00000000004005d3 <+20>:	mov    QWORD PTR [rbp-0x8],rax
+   0x00000000004005d7 <+24>:	xor    eax,eax
+   0x00000000004005d9 <+26>:	mov    DWORD PTR [rbp-0x414],0x0
+   0x00000000004005e3 <+36>:	lea    rdx,[rbp-0x410]
+   0x00000000004005ea <+43>:	mov    eax,0x0
+   0x00000000004005ef <+48>:	mov    ecx,0x80
+   0x00000000004005f4 <+53>:	mov    rdi,rdx
+   0x00000000004005f7 <+56>:	rep stos QWORD PTR es:[rdi],rax
+   0x00000000004005fa <+59>:	mov    edx,0xa
+   0x00000000004005ff <+64>:	mov    esi,0x2
+   0x0000000000400604 <+69>:	mov    edi,0x1
+   0x0000000000400609 <+74>:	call   0x400596 <foo>
+   0x000000000040060e <+79>:	mov    edx,0x2
+   0x0000000000400613 <+84>:	mov    esi,0x1
+   0x0000000000400618 <+89>:	mov    edi,0x5
+   0x000000000040061d <+94>:	call   0x400596 <foo>
+   0x0000000000400622 <+99>:	mov    esi,eax
+   0x0000000000400624 <+101>:	mov    edi,0x4006d4
+   0x0000000000400629 <+106>:	mov    eax,0x0
+   0x000000000040062e <+111>:	call   0x400470 <printf@plt>
+   0x0000000000400633 <+116>:	mov    eax,0x0
+   0x0000000000400638 <+121>:	mov    rcx,QWORD PTR [rbp-0x8]
+   0x000000000040063c <+125>:	xor    rcx,QWORD PTR fs:0x28
+   0x0000000000400645 <+134>:	je     0x40064c <main+141>
+   0x0000000000400647 <+136>:	call   0x400460 <__stack_chk_fail@plt>
+   0x000000000040064c <+141>:	leave  
+   0x000000000040064d <+142>:	ret    
+End of assembler dump.
+(gdb) x/s 0x4006d4
+0x4006d4:	"%d"
+(gdb) 
+~~~
 # re3
+~~~
+(gdb) disass main
+Dump of assembler code for function main:
+   0x0000000000400566 <+0>:	push   rbp
+   0x0000000000400567 <+1>:	mov    rbp,rsp
+   0x000000000040056a <+4>:	sub    rsp,0x20
+   0x000000000040056e <+8>:	mov    DWORD PTR [rbp-0x14],edi
+   0x0000000000400571 <+11>:	mov    QWORD PTR [rbp-0x20],rsi
+   0x0000000000400575 <+15>:	mov    DWORD PTR [rbp-0x8],0x0
+   0x000000000040057c <+22>:	mov    DWORD PTR [rbp-0x4],0x0
+   0x0000000000400583 <+29>:	cmp    DWORD PTR [rbp-0x14],0x2
+   0x0000000000400587 <+33>:	je     0x400593 <main+45>
+   0x0000000000400589 <+35>:	mov    edi,0x0
+   0x000000000040058e <+40>:	call   0x400450 <exit@plt>
+   0x0000000000400593 <+45>:	mov    DWORD PTR [rbp-0x8],0x1
+   0x000000000040059a <+52>:	jmp    0x4005cb <main+101>
+   0x000000000040059c <+54>:	mov    DWORD PTR [rbp-0x4],0x1
+   0x00000000004005a3 <+61>:	jmp    0x4005c1 <main+91>
+   0x00000000004005a5 <+63>:	mov    eax,DWORD PTR [rbp-0x8]
+   0x00000000004005a8 <+66>:	imul   eax,DWORD PTR [rbp-0x4]
+   0x00000000004005ac <+70>:	mov    esi,eax
+   0x00000000004005ae <+72>:	mov    edi,0x400664
+   0x00000000004005b3 <+77>:	mov    eax,0x0
+   0x00000000004005b8 <+82>:	call   0x400430 <printf@plt>
+   0x00000000004005bd <+87>:	add    DWORD PTR [rbp-0x4],0x1
+   0x00000000004005c1 <+91>:	cmp    DWORD PTR [rbp-0x4],0x9
+   0x00000000004005c5 <+95>:	jle    0x4005a5 <main+63>
+   0x00000000004005c7 <+97>:	add    DWORD PTR [rbp-0x8],0x1
+   0x00000000004005cb <+101>:	cmp    DWORD PTR [rbp-0x8],0x9
+   0x00000000004005cf <+105>:	jle    0x40059c <main+54>
+   0x00000000004005d1 <+107>:	mov    eax,0x0
+   0x00000000004005d6 <+112>:	leave  
+   0x00000000004005d7 <+113>:	ret    
+End of assembler dump.
+(gdb) x/s 0x400664
+0x400664:       "%d\n"
+~~~
 # re4
+~~~
+(gdb) disass main
+Dump of assembler code for function main:
+   0x00000000004005ba <+0>:	push   rbp
+   0x00000000004005bb <+1>:	mov    rbp,rsp
+   0x00000000004005be <+4>:	mov    edi,0xa
+   0x00000000004005c3 <+9>:	call   0x400566 <foo>
+   0x00000000004005c8 <+14>:	mov    esi,eax
+   0x00000000004005ca <+16>:	mov    edi,0x400664
+   0x00000000004005cf <+21>:	mov    eax,0x0
+   0x00000000004005d4 <+26>:	call   0x400430 <printf@plt>
+   0x00000000004005d9 <+31>:	mov    eax,0x0
+   0x00000000004005de <+36>:	pop    rbp
+   0x00000000004005df <+37>:	ret    
+End of assembler dump.
+(gdb) disas foo
+Dump of assembler code for function foo:
+   0x0000000000400566 <+0>:	push   rbp
+   0x0000000000400567 <+1>:	mov    rbp,rsp
+   0x000000000040056a <+4>:	push   rbx
+   0x000000000040056b <+5>:	sub    rsp,0x18
+   0x000000000040056f <+9>:	mov    DWORD PTR [rbp-0x14],edi
+   0x0000000000400572 <+12>:	cmp    DWORD PTR [rbp-0x14],0x0
+   0x0000000000400576 <+16>:	jns    0x400582 <foo+28>
+   0x0000000000400578 <+18>:	mov    edi,0x0
+   0x000000000040057d <+23>:	call   0x400450 <exit@plt>
+   0x0000000000400582 <+28>:	cmp    DWORD PTR [rbp-0x14],0x1
+   0x0000000000400586 <+32>:	je     0x40058e <foo+40>
+   0x0000000000400588 <+34>:	cmp    DWORD PTR [rbp-0x14],0x2
+   0x000000000040058c <+38>:	jne    0x400595 <foo+47>
+   0x000000000040058e <+40>:	mov    eax,0x1
+   0x0000000000400593 <+45>:	jmp    0x4005b3 <foo+77>
+   0x0000000000400595 <+47>:	mov    eax,DWORD PTR [rbp-0x14]
+   0x0000000000400598 <+50>:	sub    eax,0x1
+   0x000000000040059b <+53>:	mov    edi,eax
+   0x000000000040059d <+55>:	call   0x400566 <foo>
+   0x00000000004005a2 <+60>:	mov    ebx,eax
+   0x00000000004005a4 <+62>:	mov    eax,DWORD PTR [rbp-0x14]
+   0x00000000004005a7 <+65>:	sub    eax,0x2
+   0x00000000004005aa <+68>:	mov    edi,eax
+   0x00000000004005ac <+70>:	call   0x400566 <foo>
+   0x00000000004005b1 <+75>:	add    eax,ebx
+   0x00000000004005b3 <+77>:	add    rsp,0x18
+   0x00000000004005b7 <+81>:	pop    rbx
+   0x00000000004005b8 <+82>:	pop    rbp
+   0x00000000004005b9 <+83>:	ret    
+End of assembler dump.
+(gdb) x/s 0x400664
+0x400664:	"%d\n"
+~~~
 # re5
+~~~
+(gdb) disass main
+Dump of assembler code for function main:
+   0x00000000004005ba <+0>:	push   rbp
+   0x00000000004005bb <+1>:	mov    rbp,rsp
+   0x00000000004005be <+4>:	mov    edi,0xa
+   0x00000000004005c3 <+9>:	call   0x400566 <foo>
+   0x00000000004005c8 <+14>:	mov    esi,eax
+   0x00000000004005ca <+16>:	mov    edi,0x400664
+   0x00000000004005cf <+21>:	mov    eax,0x0
+   0x00000000004005d4 <+26>:	call   0x400430 <printf@plt>
+   0x00000000004005d9 <+31>:	mov    eax,0x0
+   0x00000000004005de <+36>:	pop    rbp
+   0x00000000004005df <+37>:	ret    
+End of assembler dump.
+(gdb) disas foo
+Dump of assembler code for function foo:
+   0x0000000000400566 <+0>:	push   rbp
+   0x0000000000400567 <+1>:	mov    rbp,rsp
+   0x000000000040056a <+4>:	push   rbx
+   0x000000000040056b <+5>:	sub    rsp,0x18
+   0x000000000040056f <+9>:	mov    DWORD PTR [rbp-0x14],edi
+   0x0000000000400572 <+12>:	cmp    DWORD PTR [rbp-0x14],0x0
+   0x0000000000400576 <+16>:	jns    0x400582 <foo+28>
+   0x0000000000400578 <+18>:	mov    edi,0x0
+   0x000000000040057d <+23>:	call   0x400450 <exit@plt>
+   0x0000000000400582 <+28>:	cmp    DWORD PTR [rbp-0x14],0x1
+   0x0000000000400586 <+32>:	je     0x40058e <foo+40>
+   0x0000000000400588 <+34>:	cmp    DWORD PTR [rbp-0x14],0x2
+   0x000000000040058c <+38>:	jne    0x400595 <foo+47>
+   0x000000000040058e <+40>:	mov    eax,0x1
+   0x0000000000400593 <+45>:	jmp    0x4005b3 <foo+77>
+   0x0000000000400595 <+47>:	mov    eax,DWORD PTR [rbp-0x14]
+   0x0000000000400598 <+50>:	sub    eax,0x1
+   0x000000000040059b <+53>:	mov    edi,eax
+   0x000000000040059d <+55>:	call   0x400566 <foo>
+   0x00000000004005a2 <+60>:	mov    ebx,eax
+   0x00000000004005a4 <+62>:	mov    eax,DWORD PTR [rbp-0x14]
+   0x00000000004005a7 <+65>:	sub    eax,0x2
+   0x00000000004005aa <+68>:	mov    edi,eax
+   0x00000000004005ac <+70>:	call   0x400566 <foo>
+   0x00000000004005b1 <+75>:	add    eax,ebx
+   0x00000000004005b3 <+77>:	add    rsp,0x18
+   0x00000000004005b7 <+81>:	pop    rbx
+   0x00000000004005b8 <+82>:	pop    rbp
+   0x00000000004005b9 <+83>:	ret    
+End of assembler dump.
+(gdb) x/s 0x400664
+0x400664:	"%d\n"
+~~~
