@@ -134,3 +134,5 @@ End of assembler dump.
 0x400804:	"%d\n"
 (gdb) 
 ~~~
+
+우선 `list_add_to_tail` 을 보고 나는 이 것이 지난 학기 내내 나를 괴롭혔던 링크드 리스트임을 알아챘다.
