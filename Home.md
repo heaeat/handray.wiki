@@ -56,7 +56,23 @@ int main(int argc, char *argv[]){
 ~~~
 
 또 `   0x00000000004005d2 <+60>:	mov    rsi,rdx` `0x00000000004005d5 <+63>:	mov    rdi,rax`은 strcpy를 위한 인자값이다. `rax`와 `rdx`에는 뭐가 들어 있을까?
-`rax`에는 `char *argv[]`의 값이 들어있다.
+`rax`에는 `argv[1]`의 값이 들어있다!
+`strcpy`를 써야하는데 문자열 두개가 있다. ~~앗...아아..~~
+
+**정답**
+~~~
+#include <stdio.h>
+#include <string.h>
+
+int main(int argc, char *argv[]){
+	char buf[1024];
+	strcpy(buf,argv[1]);
+	return 0;
+}
+~~~
+
+
+
 
 # re2
 **문제**
