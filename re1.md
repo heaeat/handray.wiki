@@ -52,7 +52,7 @@ int main(int argc, char *argv[]){
 `strcpy`를 써야하는데 문자열 두개가 있다. ~~앗...아아..~~
 
 **정답**
-~~~
+~~~C
 #include <stdio.h>
 #include <string.h>
 
