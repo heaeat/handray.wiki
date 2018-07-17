@@ -1,4 +1,3 @@
-# re1  
 **문제**
 ```Assembly
 (gdb) disass main
