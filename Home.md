@@ -1,4 +1,5 @@
-About how I solved problem  
+내가 어셈블리어와 싸운 과정  
+
 # Index
 * [re1](https://github.com/heaeat/handray/wiki/re1)
 * [re2](#re2)
