@@ -1,6 +1,6 @@
 # re1  
 **문제**
-~~~
+```Assembly
 (gdb) disass main
 Dump of assembler code for function main:
    0x0000000000400596 <+0>:	push   rbp
@@ -26,7 +26,7 @@ Dump of assembler code for function main:
    0x00000000004005f6 <+96>:	leave  
    0x00000000004005f7 <+97>:	ret    
 End of assembler dump.
-~~~
+```
 
 우선 프롤로그와 에필로그를 날려준다!  
 `   0x000000000040059a <+4>:	sub    rsp,0x420` 를 보고 0x420 크기만큼 메모리를 할당 받았다는 것을 알 수 있다.
