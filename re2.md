@@ -1,6 +1,6 @@
 # re2
 **문제**
-~~~
+~~~Assembly
 (gdb) disass foo 
 Dump of assembler code for function foo:
    0x0000000000400596 <+0>:	push   rbp
@@ -58,4 +58,23 @@ End of assembler dump.
 (gdb) 
 ~~~
 
+만만한 foo 함수부터 보자!  
+일단   
+~~~Assembly
+   0x000000000040059a <+4>:	mov    DWORD PTR [rbp-0x14],edi
+   0x000000000040059d <+7>:	mov    DWORD PTR [rbp-0x18],esi
+   0x00000000004005a0 <+10>:	mov    DWORD PTR [rbp-0x1c],edx
+~~~
+이 부분을 통해 함수의 인자값이 3개라는 것을 알았다.  
+그리고 그 다음 줄인  
+`   0x00000000004005a3 <+13>:	mov    DWORD PTR [rbp-0x4],0x0`
+얘를 통해 0의 값을 대입한 무언가의 데이터가 있다는 것을 알 수 있다.  
+0이니까 int라고 치자.
 
+~~~C
+#include <stdio.h>
+
+int foo(int i1, int i2, int i3){
+     int t = 0;
+}
+~~~
