@@ -58,6 +58,7 @@ End of assembler dump.
 (gdb) 
 ~~~
 
+### foo
 만만한 foo 함수부터 보자!  
 일단   
 ~~~Assembly
@@ -88,11 +89,35 @@ int foo(int i1, int i2, int i3){
 <+28> 에서 `DWORD PTR [rbp-0x4]` (`int t`) 에 eax의 값을 대입하고 있다.
 <+20>, <+23> 에서 eax와 edx 레지스터가 등장하는 것을 보면, 뭔가 변수로 선언하진 않았지만 연산을 하기 위해서 2개의 데이터를 이용했다.  
 그리고 걔네들은 `[rbp-0x14]`(`int i1`) `[rbp-0x18]`(`int i2`) 이다. 
-
-~~~Assembly
+현재까지의 foo의 상태를 보자면 이렇게 된다.
+~~~C
 int foo(int i1, int i2, int i3){
      int t = 0;
      t = i1 + i2;
 
 }
 ~~~
+
+이제 나에게 남은 어셈블리 코드는 다음과 같다.
+~~~Assembly
+   0x00000000004005b5 <+31>:	mov    edx,DWORD PTR [rbp-0x4]
+   0x00000000004005b8 <+34>:	mov    eax,DWORD PTR [rbp-0x1c]
+   0x00000000004005bb <+37>:	add    eax,edx
+   0x00000000004005bd <+39>:	pop    rbp
+   0x00000000004005be <+40>:	ret    
+~~~
+심준보 멘토님께서 말씀하시길,
+> eax에는 return 값이 들어간다.
+
+따라서 저 코드들은 return 값을 정하기 위한 애들일 것이다.
+
+~~~C
+int foo(int i1, int i2, int i3){
+     int t = 0;
+     t = i1 + i2;
+     return t + i3;
+}
+~~~
+<br>
+### main
+
