@@ -138,3 +138,32 @@ int foo(int i1, int i2, int i3){
    char buf[1024] = {0,}; /* char buf[1024] = {0}; */
 ~~~
 답은 이것이다. 사실 배열 초기화를 저렇게 하는 것은 처음해 보았다...분발하자!  
+
+**정답**
+~~~C
+#include <stdio.h>
+
+
+int foo(int n1, int n2, int n3){
+	
+	int t1 = 0;
+	t1 = n1 + n2;
+	
+	return t1 + n3;
+}
+
+
+int main(){
+	
+	
+	int t1 = 0;
+	
+	char buf[1024] = {0};
+	char *t2 = buf;
+		
+	foo(1,2,10);	
+	printf("%d",foo(5,1,2));
+
+	return 0;
+}
+~~~
