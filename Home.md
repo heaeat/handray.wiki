@@ -7,6 +7,7 @@ About how I solved problem
 * [re5](#re5)
 
 # re1  
+**문제**
 ~~~
 (gdb) disass main
 Dump of assembler code for function main:
@@ -34,6 +35,7 @@ Dump of assembler code for function main:
    0x00000000004005f7 <+97>:	ret    
 End of assembler dump.
 ~~~
+
 # re2
 ~~~
 (gdb) disass foo 
