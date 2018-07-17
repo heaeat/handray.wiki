@@ -36,7 +36,7 @@ strcpy를 위한 header를 추가해 준다 (string.h)
 strcpy를 써야하니까 저 0x420은 char형의 데이터로 되어있을 것이다.
 
 
-~~~
+~~~C
 #include <stdio.h>
 #include <string.h>
 
