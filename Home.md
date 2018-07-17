@@ -36,7 +36,21 @@ Dump of assembler code for function main:
 End of assembler dump.
 ~~~
 
+우선 프롤로그와 에필로그를 날려준다!  
+그 뒤로 특이해 보이는건 `   0x00000000004005d8 <+66>:	call   0x400460 <strcpy@plt>`  
+strcpy를 위한 header를 추가해 준다 (string.h)
+
+~~~
+#include <stdio.h>
+#include <string.h>
+
+int main(){
+	return 0;
+}
+~~~
+
 # re2
+**문제**
 ~~~
 (gdb) disass foo 
 Dump of assembler code for function foo:
@@ -95,6 +109,7 @@ End of assembler dump.
 (gdb) 
 ~~~
 # re3
+**문제**
 ~~~
 (gdb) disass main
 Dump of assembler code for function main:
@@ -133,6 +148,7 @@ End of assembler dump.
 0x400664:       "%d\n"
 ~~~
 # re4
+**문제**
 ~~~
 (gdb) disass main
 Dump of assembler code for function main:
@@ -184,6 +200,7 @@ End of assembler dump.
 0x400664:	"%d\n"
 ~~~
 # re5
+**문제**
 ~~~
 (gdb) disass main
 Dump of assembler code for function main:
