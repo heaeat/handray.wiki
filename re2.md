@@ -1,4 +1,3 @@
-# re2
 **문제**
 ~~~Assembly
 (gdb) disass foo 
