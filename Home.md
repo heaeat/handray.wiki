@@ -5,4 +5,4 @@
 * [re2](https://github.com/heaeat/handray/wiki/re2)
 * [re3](https://github.com/heaeat/handray/wiki/re3)
 * [re4](https://github.com/heaeat/handray/wiki/re4)
-* [~~re5~~](https://github.com/heaeat/handray/wiki/re5)
+* [re5](https://github.com/heaeat/handray/wiki/re5)
